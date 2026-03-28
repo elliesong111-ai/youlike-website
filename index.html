@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>优力科 YOULIKE — 专业牛奶菌种定制服务商</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #0a1628;
+  --green: #07c160;
+  --green-dark: #059a4e;
+  --text: #1a1a2e;
+  --muted: #6b7280;
+  --light: #f8fafc;
+  --border: #e5e7eb;
+}
+body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif; color: var(--text); line-height: 1.6; }
+a { text-decoration: none; color: inherit; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.btn { display: inline-block; padding: 12px 28px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all .2s; border: none; text-decoration: none; }
+.btn-primary { background: var(--green); color: white; }
+.btn-primary:hover { background: var(--green-dark); }
+.btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,.5); }
+.btn-outline:hover { background: rgba(255,255,255,.1); border-color: white; }
+html { scroll-behavior: smooth; }
+
+/* ── Nav ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(10,22,40,.97);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: 1100px; margin: 0 auto; }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-icon { width: 36px; height: 36px; background: var(--green); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900; color: white; }
+.logo-text .cn { font-size: 17px; font-weight: 700; color: white; }
+.logo-text .en { font-size: 10px; color: rgba(255,255,255,.45); letter-spacing: 2px; }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { color: rgba(255,255,255,.65); font-size: 14px; transition: color .2s; }
+.nav-links a:hover { color: white; }
+.nav-right { display: flex; align-items: center; gap: 12px; }
+.lang-toggle { display: flex; background: rgba(255,255,255,.1); border-radius: 6px; padding: 3px; }
+.lang-btn { padding: 4px 10px; border-radius: 4px; font-size: 12px; color: rgba(255,255,255,.55); cursor: pointer; border: none; background: none; transition: all .15s; }
+.lang-btn.active { background: white; color: var(--navy); font-weight: 700; }
+.nav-cta { padding: 8px 18px; font-size: 13px; }
+
+/* ── Hero ── */
+.hero {
+  background: linear-gradient(135deg, #0a1628 0%, #132340 55%, #0d1e3a 100%);
+  padding: 90px 0 72px; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: -30%; right: -5%;
+  width: 560px; height: 560px;
+  background: radial-gradient(circle, rgba(7,193,96,.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-inner { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(7,193,96,.15); border: 1px solid rgba(7,193,96,.3);
+  padding: 5px 14px; border-radius: 20px; color: var(--green);
+  font-size: 12px; font-weight: 600; margin-bottom: 18px;
+}
+.hero h1 { font-size: 38px; font-weight: 800; color: white; line-height: 1.28; margin-bottom: 16px; }
+.hero h1 em { color: var(--green); font-style: normal; }
+.hero-sub { color: rgba(255,255,255,.6); font-size: 15px; line-height: 1.75; margin-bottom: 30px; }
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-panel {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.11);
+  border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px;
+}
+.hero-row { display: flex; align-items: center; gap: 14px; }
+.hero-icon { width: 42px; height: 42px; background: rgba(7,193,96,.15); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.hero-label { color: rgba(255,255,255,.45); font-size: 11px; }
+.hero-val { color: white; font-size: 14px; font-weight: 600; }
+
+/* ── Stats bar ── */
+.stats-bar { background: var(--green); padding: 24px 0; }
+.stats-inner { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 12px; }
+.stat { text-align: center; color: white; }
+.stat .n { font-size: 34px; font-weight: 900; line-height: 1; }
+.stat .d { font-size: 13px; opacity: .85; margin-top: 3px; }
+
+/* ── Sections ── */
+section { padding: 80px 0; }
+section.alt { background: var(--light); }
+.sec-head { text-align: center; margin-bottom: 52px; }
+.sec-tag { display: inline-block; background: rgba(7,193,96,.1); color: var(--green); padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: .5px; margin-bottom: 10px; }
+.sec-head h2 { font-size: 30px; font-weight: 800; }
+.sec-head p { color: var(--muted); font-size: 15px; margin-top: 10px; max-width: 540px; margin-left: auto; margin-right: auto; }
+
+/* ── Cards grid ── */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+.card { background: white; border-radius: 16px; padding: 28px; border: 1px solid var(--border); transition: all .2s; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,.08); border-color: var(--green); }
+.card-ic { font-size: 30px; margin-bottom: 14px; }
+.card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+.card p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+.card-link { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 600; color: var(--green); }
+
+/* ── About ── */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.about-tag { display: inline-block; background: rgba(7,193,96,.1); color: var(--green); padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 12px; }
+.about-grid h2 { font-size: 28px; font-weight: 800; margin-bottom: 14px; }
+.about-grid p { color: var(--muted); font-size: 14px; line-height: 1.8; margin-bottom: 16px; }
+.highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.hl { display: flex; align-items: center; gap: 9px; background: var(--light); padding: 10px 14px; border-radius: 8px; }
+.hl .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+.hl span { font-size: 13px; font-weight: 600; }
+.about-visual { background: linear-gradient(135deg, var(--navy), #1a3d6e); border-radius: 20px; padding: 36px; color: white; }
+.big-n { font-size: 76px; font-weight: 900; color: var(--green); line-height: 1; }
+.big-d { font-size: 17px; color: rgba(255,255,255,.6); margin-bottom: 28px; }
+.awards { display: flex; flex-direction: column; gap: 10px; }
+.award { display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(255,255,255,.8); }
+.award::before { content: '🏆'; font-size: 15px; }
+
+/* ── Partners ── */
+.partner-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.pcard { border-radius: 16px; padding: 30px; text-align: center; border: 2px solid var(--border); transition: all .2s; }
+.pcard:hover { border-color: var(--green); }
+.pcard.feat { background: var(--navy); color: white; border-color: var(--navy); }
+.pcard .pic { font-size: 38px; margin-bottom: 14px; }
+.pcard h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+.pcard p { font-size: 13px; line-height: 1.7; color: var(--muted); }
+.pcard.feat p { color: rgba(255,255,255,.6); }
+.pcard .ptag { display: inline-block; margin-top: 18px; padding: 8px 18px; border-radius: 6px; font-size: 13px; font-weight: 600; background: var(--light); color: var(--text); cursor: pointer; transition: all .15s; }
+.pcard .ptag:hover { background: var(--green); color: white; }
+.pcard.feat .ptag { background: var(--green); color: white; }
+.pcard.feat .ptag:hover { background: var(--green-dark); }
+
+/* ── Inquiry ── */
+.inq-section { background: var(--navy); padding: 80px 0; }
+.inq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.inq-text { color: white; }
+.inq-text .sec-tag { background: rgba(7,193,96,.2); }
+.inq-text h2 { font-size: 28px; font-weight: 800; margin-bottom: 14px; }
+.inq-text p { color: rgba(255,255,255,.6); font-size: 15px; line-height: 1.8; margin-bottom: 24px; }
+.clist { display: flex; flex-direction: column; gap: 10px; }
+.ci { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,.7); font-size: 14px; }
+.ci .icon { font-size: 16px; }
+.form-box { background: white; border-radius: 16px; padding: 32px; }
+.frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fg { margin-bottom: 14px; }
+.fg label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+.fg input, .fg textarea, .fg select {
+  width: 100%; padding: 10px 13px; border: 1.5px solid var(--border);
+  border-radius: 8px; font-size: 14px; outline: none;
+  font-family: inherit; transition: border-color .2s; background: white; color: var(--text);
+}
+.fg input:focus, .fg textarea:focus, .fg select:focus { border-color: var(--green); }
+.fg textarea { resize: vertical; min-height: 88px; }
+.fsub { width: 100%; padding: 13px; background: var(--green); color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; transition: background .2s; }
+.fsub:hover { background: var(--green-dark); }
+.fsub:disabled { opacity: .6; cursor: default; }
+.fok { display: none; text-align: center; padding: 36px 20px; }
+.fok .ck { font-size: 44px; margin-bottom: 10px; }
+.fok h3 { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+.fok p { color: var(--muted); font-size: 14px; }
+
+/* ── Footer ── */
+footer { background: #060f1c; padding: 32px 0; }
+.ft { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+.ft-logo { font-size: 17px; font-weight: 700; color: white; }
+.ft-copy { color: rgba(255,255,255,.35); font-size: 12px; }
+.ft-links { display: flex; gap: 20px; }
+.ft-links a { color: rgba(255,255,255,.4); font-size: 13px; transition: color .2s; }
+.ft-links a:hover { color: white; }
+
+@media (max-width: 780px) {
+  .hero-inner, .about-grid, .inq-grid, .partner-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 26px; }
+  .nav-links { display: none; }
+  .frow { grid-template-columns: 1fr; }
+  .highlights { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-icon">优</div>
+      <div class="logo-text">
+        <div class="cn">优力科</div>
+        <div class="en">YOULIKE</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#about" data-cn="关于我们" data-en="About">关于我们</a>
+      <a href="#products" data-cn="产品服务" data-en="Products">产品服务</a>
+      <a href="#partners" data-cn="合作机会" data-en="Cooperate">合作机会</a>
+      <a href="#inquiry" data-cn="联系我们" data-en="Contact">联系我们</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('cn')">中文</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+      </div>
+      <a href="#inquiry" class="btn btn-primary nav-cta" data-cn="立即询价" data-en="Get a Quote">立即询价</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">✦ <span data-cn="北京优力科 · 专业菌种供应商" data-en="Beijing YOULIKE · Culture Specialists">北京优力科 · 专业菌种供应商</span></div>
+        <h1 data-cn="30年深耕，为中小食品企业<br>量身定制<em>菌种解决方案</em>" data-en="30 Years of Expertise<br>Custom <em>Starter Culture</em> Solutions">30年深耕，为中小食品企业<br>量身定制<em>菌种解决方案</em></h1>
+        <p class="hero-sub" data-cn="多项国家级奖项认证 · 丰富危机处理经验 · 北京发货全国供应<br>从配方设计到生产支持，全程陪伴企业成长" data-en="National Award Winner · Crisis Expertise · Nationwide Supply<br>From formula design to production support — your long-term partner">多项国家级奖项认证 · 丰富危机处理经验 · 北京发货全国供应<br>从配方设计到生产支持，全程陪伴企业成长</p>
+        <div class="hero-btns">
+          <a href="#inquiry" class="btn btn-primary" data-cn="立即询价" data-en="Get a Quote">立即询价</a>
+          <a href="#products" class="btn btn-outline" data-cn="了解产品" data-en="Our Products">了解产品</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="hero-row">
+          <div class="hero-icon">⚗️</div>
+          <div>
+            <div class="hero-label" data-cn="核心能力" data-en="Core Capability">核心能力</div>
+            <div class="hero-val" data-cn="定制化菌种配方研发" data-en="Custom Culture Formula R&D">定制化菌种配方研发</div>
+          </div>
+        </div>
+        <div class="hero-row">
+          <div class="hero-icon">🏆</div>
+          <div>
+            <div class="hero-label" data-cn="行业认可" data-en="Recognition">行业认可</div>
+            <div class="hero-val" data-cn="多项国家级奖项" data-en="Multiple National Awards">多项国家级奖项</div>
+          </div>
+        </div>
+        <div class="hero-row">
+          <div class="hero-icon">🚨</div>
+          <div>
+            <div class="hero-label" data-cn="危机响应" data-en="Crisis Response">危机响应</div>
+            <div class="hero-val" data-cn="丰富成功处理先例" data-en="Proven Track Record">丰富成功处理先例</div>
+          </div>
+        </div>
+        <div class="hero-row">
+          <div class="hero-icon">🚚</div>
+          <div>
+            <div class="hero-label" data-cn="供货覆盖" data-en="Coverage">供货覆盖</div>
+            <div class="hero-val" data-cn="北京发货 · 全国配送" data-en="Beijing · Nationwide">北京发货 · 全国配送</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats bar -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-inner">
+      <div class="stat"><div class="n">30+</div><div class="d" data-cn="年行业经验" data-en="Years Experience">年行业经验</div></div>
+      <div class="stat"><div class="n" data-cn="多项" data-en="★★★">多项</div><div class="d" data-cn="国家级奖项" data-en="National Awards">国家级奖项</div></div>
+      <div class="stat"><div class="n">100%</div><div class="d" data-cn="定制化方案" data-en="Custom Solutions">定制化方案</div></div>
+      <div class="stat"><div class="n" data-cn="全国" data-en="Nationwide">全国</div><div class="d" data-cn="供货覆盖" data-en="Coverage">供货覆盖</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Advantages -->
+<section id="advantages">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag" data-cn="核心优势" data-en="Why YOULIKE">核心优势</div>
+      <h2 data-cn="为什么选择优力科？" data-en="Why Choose YOULIKE?">为什么选择优力科？</h2>
+      <p data-cn="30余年专注乳品发酵菌种，是众多中小食品企业的长期技术合作伙伴" data-en="30+ years focused on dairy fermentation cultures — trusted technical partner for food SMEs">30余年专注乳品发酵菌种，是众多中小食品企业的长期技术合作伙伴</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-ic">⚗️</div>
+        <h3 data-cn="100% 定制化" data-en="100% Custom Formula">100% 定制化</h3>
+        <p data-cn="根据您的产品类型、生产工艺、质量标准量身设计菌种配方。不卖标准品，只做适合您的方案。" data-en="Formula built for your product type, process, and quality standards. No off-the-shelf products — only solutions made for you.">根据您的产品类型、生产工艺、质量标准量身设计菌种配方。不卖标准品，只做适合您的方案。</p>
+        <a href="#inquiry" class="card-link" data-cn="→ 开始定制方案" data-en="→ Start Customizing">→ 开始定制方案</a>
+      </div>
+      <div class="card">
+        <div class="card-ic">🏆</div>
+        <h3 data-cn="30年技术积累" data-en="30 Years of Expertise">30年技术积累</h3>
+        <p data-cn="深耕行业30余年，获得多项国家级奖项。踩过的坑比很多人见过的都多，经验积累无可替代。" data-en="30+ years in the field, multiple national awards. Unmatched accumulated expertise — we've navigated the challenges others haven't even encountered.">深耕行业30余年，获得多项国家级奖项。踩过的坑比很多人见过的都多，经验积累无可替代。</p>
+        <a href="#about" class="card-link" data-cn="→ 了解公司历史" data-en="→ Our History">→ 了解公司历史</a>
+      </div>
+      <div class="card">
+        <div class="card-ic">🚨</div>
+        <h3 data-cn="危机快速响应" data-en="Rapid Crisis Response">危机快速响应</h3>
+        <p data-cn="生产出了问题？我们第一时间介入，分析原因，给出解决方案。丰富的突发事件处理成功先例，关键时刻靠得住。" data-en="Production issue? We step in immediately, diagnose root causes, and solve them. Extensive track record of successful crisis resolution.">生产出了问题？我们第一时间介入，分析原因，给出解决方案。丰富的突发事件处理成功先例，关键时刻靠得住。</p>
+        <a href="#inquiry" class="card-link" data-cn="→ 联系技术支持" data-en="→ Contact Support">→ 联系技术支持</a>
+      </div>
+      <div class="card">
+        <div class="card-ic">📦</div>
+        <h3 data-cn="及时稳定供货" data-en="Reliable Supply Chain">及时稳定供货</h3>
+        <p data-cn="北京发货，辐射全国。根据订单量和目的地选择最优物流方案，确保菌种活性和到货时效。" data-en="Shipping from Beijing, covering China nationwide. Optimized logistics per order to preserve culture viability and ensure on-time delivery.">北京发货，辐射全国。根据订单量和目的地选择最优物流方案，确保菌种活性和到货时效。</p>
+        <a href="#inquiry" class="card-link" data-cn="→ 询问供货方案" data-en="→ Ask About Shipping">→ 询问供货方案</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section id="products" class="alt">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag" data-cn="产品与服务" data-en="Products & Services">产品与服务</div>
+      <h2 data-cn="为您的产品找到最优菌种方案" data-en="The Right Culture for Your Product">为您的产品找到最优菌种方案</h2>
+      <p data-cn="酸奶、奶酪、发酵乳及其他乳制品——我们根据您的具体需求设计专属配方" data-en="Yogurt, cheese, fermented milk, and more — formulas designed specifically for your product">酸奶、奶酪、发酵乳及其他乳制品——我们根据您的具体需求设计专属配方</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-ic">🧫</div>
+        <h3 data-cn="定制发酵菌种" data-en="Custom Starter Cultures">定制发酵菌种</h3>
+        <p data-cn="针对您的产品类型和生产工艺，定制专属菌种配方。确保发酵稳定性、产品口感和安全合规。支持小批量试单，从小到大逐步合作。" data-en="Custom formulas tailored to your product and process. Ensures fermentation stability, product taste, and compliance. Small trial orders accepted.">针对您的产品类型和生产工艺，定制专属菌种配方。确保发酵稳定性、产品口感和安全合规。支持小批量试单，从小到大逐步合作。</p>
+        <a href="#inquiry" class="card-link" data-cn="→ 根据需求报价" data-en="→ Get a Quote">→ 根据需求报价</a>
+      </div>
+      <div class="card">
+        <div class="card-ic">🎓</div>
+        <h3 data-cn="全程技术支持" data-en="Technical Support">全程技术支持</h3>
+        <p data-cn="菌种使用培训、工艺参数建议、生产异常快速响应、配方迭代优化。随订单附带，帮助企业降低生产技术风险。" data-en="Usage training, process parameters, rapid anomaly response, formula iteration. Included with orders to reduce your technical risk.">菌种使用培训、工艺参数建议、生产异常快速响应、配方迭代优化。随订单附带，帮助企业降低生产技术风险。</p>
+        <a href="#inquiry" class="card-link" data-cn="→ 了解支持方案" data-en="→ Learn More">→ 了解支持方案</a>
+      </div>
+      <div class="card">
+        <div class="card-ic">🚀</div>
+        <h3 data-cn="新产品研发合作" data-en="New Product R&D">新产品研发合作</h3>
+        <p data-cn="与企业共同开发新品类发酵产品。提供菌种配方研发支持，帮助企业快速推出新品、扩大产品矩阵、复制成功路径。" data-en="Co-develop new fermented product lines. We support formula R&D to help you launch new products quickly and scale your portfolio.">与企业共同开发新品类发酵产品。提供菌种配方研发支持，帮助企业快速推出新品、扩大产品矩阵、复制成功路径。</p>
+        <a href="#inquiry" class="card-link" data-cn="→ 项目制合作洽谈" data-en="→ Discuss a Project">→ 项目制合作洽谈</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <div class="about-tag" data-cn="关于优力科" data-en="About YOULIKE">关于优力科</div>
+        <h2 data-cn="30年，只专注一件事" data-en="30 Years. One Focus.">30年，只专注一件事</h2>
+        <p data-cn="优力科成立于北京，自成立以来一直专注于乳品发酵菌种的研发与定制化供应。30余年来，服务全国各地中小食品企业，积累了丰富的行业经验与技术储备，并多次获得国家级奖项认可。" data-en="YOULIKE was founded in Beijing and has been singularly focused on dairy fermentation culture R&D and customized supply. Over 30 years serving food SMEs nationwide, we've built unmatched expertise and earned multiple national awards.">优力科成立于北京，自成立以来一直专注于乳品发酵菌种的研发与定制化供应。30余年来，服务全国各地中小食品企业，积累了丰富的行业经验与技术储备，并多次获得国家级奖项认可。</p>
+        <p data-cn="我们相信真正的价值在于长期陪伴——不是卖一次菌种，而是成为客户生产体系中可信赖的技术伙伴。遇到危机时第一时间响应，遇到新挑战时共同研发，是我们和客户关系的核心。" data-en="We believe real value comes from long-term partnership — not a one-time transaction, but becoming a trusted technical partner embedded in your operations. Responding first in a crisis, co-developing for new challenges: this is the foundation of every client relationship.">我们相信真正的价值在于长期陪伴——不是卖一次菌种，而是成为客户生产体系中可信赖的技术伙伴。遇到危机时第一时间响应，遇到新挑战时共同研发，是我们和客户关系的核心。</p>
+        <div class="highlights">
+          <div class="hl"><div class="dot"></div><span data-cn="行业深耕30余年" data-en="30+ Years Depth">行业深耕30余年</span></div>
+          <div class="hl"><div class="dot"></div><span data-cn="多项国家级奖项" data-en="National Awards">多项国家级奖项</span></div>
+          <div class="hl"><div class="dot"></div><span data-cn="危机处理成功先例" data-en="Crisis Track Record">危机处理成功先例</span></div>
+          <div class="hl"><div class="dot"></div><span data-cn="100%定制化方案" data-en="100% Custom">100%定制化方案</span></div>
+          <div class="hl"><div class="dot"></div><span data-cn="安全质量管控" data-en="Safety & Quality">安全质量管控</span></div>
+          <div class="hl"><div class="dot"></div><span data-cn="全国供货覆盖" data-en="Nationwide Supply">全国供货覆盖</span></div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="big-n">30+</div>
+        <div class="big-d" data-cn="年行业深耕" data-en="Years of Focus">年行业深耕</div>
+        <div class="awards">
+          <div class="award" data-cn="多项国家级行业奖项认证" data-en="Multiple National Industry Awards">多项国家级行业奖项认证</div>
+          <div class="award" data-cn="丰富突发事件处理成功先例" data-en="Extensive Crisis Resolution Record">丰富突发事件处理成功先例</div>
+          <div class="award" data-cn="全国中小食品企业信赖之选" data-en="Trusted by SMEs Nationwide">全国中小食品企业信赖之选</div>
+          <div class="award" data-cn="严格安全与质量管控体系" data-en="Rigorous Safety & Quality Systems">严格安全与质量管控体系</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Partners -->
+<section id="partners" class="alt">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag" data-cn="合作机会" data-en="Cooperate">合作机会</div>
+      <h2 data-cn="与优力科携手共赢" data-en="Partner with YOULIKE">与优力科携手共赢</h2>
+      <p data-cn="无论您是国内食品企业、国际技术供应商，还是寻求扩展的经销商，我们都有合作方案" data-en="Whether you're a domestic food producer, international technology supplier, or distributor — we have a partnership model for you">无论您是国内食品企业、国际技术供应商，还是寻求扩展的经销商，我们都有合作方案</p>
+    </div>
+    <div class="partner-grid">
+      <div class="pcard">
+        <div class="pic">🏭</div>
+        <h3 data-cn="国内中小食品企业" data-en="Domestic Food SMEs">国内中小食品企业</h3>
+        <p data-cn="获得专属菌种配方支持，从小批量试单开始，建立稳定长期合作关系。我们关注您的产品成功，不是一次性交易。" data-en="Get custom culture support. Start with small trial orders and build a stable long-term supply relationship. We care about your product success.">获得专属菌种配方支持，从小批量试单开始，建立稳定长期合作关系。</p>
+        <div class="ptag" onclick="scrollTo('inquiry')" data-cn="立即询价合作" data-en="Inquire Now">立即询价合作</div>
+      </div>
+      <div class="pcard feat">
+        <div class="pic">🌐</div>
+        <h3 data-cn="国际技术 &amp; 资源合作" data-en="International Partners">国际技术 &amp; 资源合作</h3>
+        <p data-cn="寻求与国际先进菌种技术、原料供应商及科研机构建立合作，引进前沿技术，共同开拓中国乳品市场。" data-en="Seeking partnerships with international starter culture technology providers, raw material suppliers, and research institutions to bring cutting-edge solutions to China.">寻求与国际先进菌种技术、原料供应商及科研机构建立合作，引进前沿技术，共同开拓中国乳品市场。</p>
+        <div class="ptag" onclick="scrollTo('inquiry')" data-cn="联系我们洽谈" data-en="Contact Us">联系我们洽谈</div>
+      </div>
+      <div class="pcard">
+        <div class="pic">📈</div>
+        <h3 data-cn="加盟 &amp; 经销合作" data-en="Franchise & Distribution">加盟 &amp; 经销合作</h3>
+        <p data-cn="借助优力科30年品牌积累和技术背书，在您所在区域建立经销或加盟合作，共同服务更多中小食品企业。" data-en="Leverage YOULIKE's 30-year brand and technical credentials to establish regional distribution or franchise, serving more food SMEs together.">借助优力科30年品牌积累和技术背书，在您所在区域建立经销或加盟合作。</p>
+        <div class="ptag" onclick="scrollTo('inquiry')" data-cn="了解加盟方案" data-en="Learn More">了解加盟方案</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Inquiry -->
+<section id="inquiry" class="inq-section">
+  <div class="container">
+    <div class="inq-grid">
+      <div class="inq-text">
+        <div class="sec-tag" data-cn="在线询价" data-en="Get a Quote">在线询价</div>
+        <h2 data-cn="告诉我们您的需求，我们来给方案" data-en="Tell Us Your Needs. We'll Deliver a Solution.">告诉我们您的需求，我们来给方案</h2>
+        <p data-cn="填写表单后，我们的技术销售团队将在1个工作日内联系您，提供初步方案和报价参考。" data-en="Submit the form and our technical sales team will contact you within 1 business day with an initial proposal and pricing.">填写表单后，我们的技术销售团队将在1个工作日内联系您，提供初步方案和报价参考。</p>
+        <div class="clist">
+          <div class="ci"><span class="icon">📧</span><span>harrysong2008@vip.sina.com</span></div>
+          <div class="ci"><span class="icon">📍</span><span data-cn="北京市（全国发货）" data-en="Beijing (Nationwide Delivery)">北京市（全国发货）</span></div>
+          <div class="ci"><span class="icon">⏰</span><span data-cn="周一至周五 09:00–18:00" data-en="Mon–Fri 09:00–18:00 (CST)">周一至周五 09:00–18:00</span></div>
+        </div>
+      </div>
+      <div class="form-box">
+        <div id="fw">
+          <form id="inquiry-form" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
+            <input type="hidden" name="_subject" value="优力科网站询盘">
+            <input type="hidden" name="_next" value="https://elliesong111-ai.github.io/youlike-website/?ok=1">
+            <div class="frow">
+              <div class="fg">
+                <label data-cn="公司名称 *" data-en="Company Name *">公司名称 *</label>
+                <input type="text" id="fc" name="公司名称" placeholder="您的公司全称" required />
+              </div>
+              <div class="fg">
+                <label data-cn="联系人姓名 *" data-en="Contact Name *">联系人姓名 *</label>
+                <input type="text" id="fn" name="联系人" placeholder="您的姓名" required />
+              </div>
+            </div>
+            <div class="frow">
+              <div class="fg">
+                <label data-cn="联系电话 *" data-en="Phone *">联系电话 *</label>
+                <input type="tel" id="fp" name="电话" placeholder="手机或座机" required />
+              </div>
+              <div class="fg">
+                <label data-cn="邮箱" data-en="Email">邮箱</label>
+                <input type="email" id="fe" name="邮箱" placeholder="your@email.com" />
+              </div>
+            </div>
+            <div class="fg">
+              <label data-cn="产品需求描述 *" data-en="Requirements *">产品需求描述 *</label>
+              <textarea id="fq" name="需求描述" placeholder="例如：我们生产酸奶，需要适合低温长时发酵的菌种，目前产能约xx吨/月..." required></textarea>
+            </div>
+            <div class="frow">
+              <div class="fg">
+                <label data-cn="大致用量（/月）" data-en="Monthly Volume (approx.)">大致用量（/月）</label>
+                <input type="text" id="fv" name="大致用量" placeholder="例如：500kg/月" />
+              </div>
+              <div class="fg">
+                <label data-cn="合作类型" data-en="Partnership Type">合作类型</label>
+                <select id="ft" name="合作类型">
+                  <option value="" data-cn="请选择" data-en="Select...">请选择</option>
+                  <option value="采购菌种" data-cn="采购菌种" data-en="Purchase Cultures">采购菌种</option>
+                  <option value="技术合作" data-cn="技术合作" data-en="Technical Collaboration">技术合作</option>
+                  <option value="国际合作" data-cn="国际合作" data-en="International Partnership">国际合作</option>
+                  <option value="加盟经销" data-cn="加盟/经销" data-en="Franchise/Distribution">加盟/经销</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="fsub" id="fsub" data-cn="提交询价" data-en="Submit Inquiry">提交询价</button>
+          </form>
+        </div>
+        <div class="fok" id="fok">
+          <div class="ck">✅</div>
+          <h3 data-cn="询价已提交！" data-en="Inquiry Submitted!">询价已提交！</h3>
+          <p data-cn="我们将在1个工作日内与您联系，请保持电话畅通。" data-en="We'll contact you within 1 business day. Please keep your phone accessible.">我们将在1个工作日内与您联系，请保持电话畅通。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="ft">
+      <div class="ft-logo">优力科 YOULIKE</div>
+      <div class="ft-copy" data-cn="© 2024 优力科 · 专业牛奶菌种定制服务商 · 北京" data-en="© 2024 YOULIKE · Professional Starter Culture Solutions · Beijing">© 2024 优力科 · 专业牛奶菌种定制服务商 · 北京</div>
+      <div class="ft-links">
+        <a href="#about" data-cn="关于我们" data-en="About">关于我们</a>
+        <a href="#products" data-cn="产品服务" data-en="Products">产品服务</a>
+        <a href="#inquiry" data-cn="联系我们" data-en="Contact">联系我们</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+let lang = 'cn';
+
+function setLang(l) {
+  lang = l;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${l}')"]`).classList.add('active');
+  document.querySelectorAll('[data-cn]').forEach(el => {
+    const v = el.dataset[l];
+    if (!v) return;
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') return;
+    if (v.includes('<') || v.includes('&amp;') || v.includes('<br>') || v.includes('<em>')) {
+      el.innerHTML = v;
+    } else {
+      el.textContent = v;
+    }
+  });
+  document.querySelectorAll('select option[data-cn]').forEach(o => {
+    o.textContent = o.dataset[l] || o.dataset.cn;
+  });
+  const phs = {
+    cn: { fc:'您的公司全称', fn:'您的姓名', fp:'手机或座机', fq:'例如：我们生产酸奶，需要适合低温长时发酵的菌种，目前产能约xx吨/月...', fv:'例如：500kg/月' },
+    en: { fc:'Your company name', fn:'Your name', fp:'Phone number', fq:'e.g., We produce yogurt and need low-temperature fermentation cultures. Current capacity approx. XX tons/month...', fv:'e.g., 500kg/month' }
+  };
+  Object.entries(phs[l]).forEach(([id, ph]) => { const el = document.getElementById(id); if (el) el.placeholder = ph; });
+  document.documentElement.lang = l === 'cn' ? 'zh-CN' : 'en';
+}
+
+function scrollTo(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+// Show success if redirected back from Formspree with ?ok=1
+if (new URLSearchParams(window.location.search).get('ok') === '1') {
+  window.addEventListener('DOMContentLoaded', () => {
+    const fw = document.getElementById('fw');
+    const fok = document.getElementById('fok');
+    if (fw) fw.style.display = 'none';
+    if (fok) fok.style.display = 'block';
+    document.getElementById('inquiry')?.scrollIntoView({ behavior: 'smooth' });
+  });
+}
+</script>
+</body>
+</html>
