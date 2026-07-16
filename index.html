@@ -526,5 +526,127 @@ if (new URLSearchParams(window.location.search).get('ok') === '1') {
   });
 }
 </script>
+
+<!-- ═══ 优力科 销售 AI 聊天窗口（嵌入官网，调用后端 /api/chat） ═══ -->
+<style>
+  .yk-fab{position:fixed;right:20px;bottom:20px;z-index:99998;width:60px;height:60px;border-radius:50%;
+    background:linear-gradient(135deg,#2aa578,#1f7a5a);color:#fff;border:none;cursor:pointer;
+    box-shadow:0 6px 20px rgba(31,122,90,.4);display:grid;place-items:center;font-size:26px;
+    transition:transform .18s}
+  .yk-fab:hover{transform:scale(1.06)}
+  .yk-fab .yk-badge{position:absolute;top:-3px;right:-3px;background:#e5484d;color:#fff;font-size:10px;
+    font-weight:700;padding:2px 6px;border-radius:999px;font-family:sans-serif}
+  .yk-panel{position:fixed;right:20px;bottom:20px;z-index:99999;width:370px;max-width:calc(100vw - 24px);
+    height:560px;max-height:calc(100dvh - 24px);background:#eef1f4;border-radius:16px;overflow:hidden;
+    display:none;flex-direction:column;box-shadow:0 12px 40px rgba(18,37,52,.28);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif}
+  .yk-panel.open{display:flex}
+  .yk-head{flex:none;background:#123a5e;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
+  .yk-ava{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#2aa578,#1f7a5a);
+    display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+  .yk-htext{display:flex;flex-direction:column;line-height:1.25;flex:1}
+  .yk-htext b{font-size:15px;font-weight:650}
+  .yk-htext span{font-size:11px;color:rgba(255,255,255,.7)}
+  .yk-htext span i{width:6px;height:6px;border-radius:50%;background:#4ade80;display:inline-block;margin-right:4px}
+  .yk-close{background:none;border:none;color:#fff;font-size:22px;cursor:pointer;opacity:.8;line-height:1;padding:2px 4px}
+  .yk-body{flex:1;overflow-y:auto;padding:16px 12px 6px;display:flex;flex-direction:column;gap:12px}
+  .yk-row{display:flex;gap:8px;align-items:flex-end}
+  .yk-row.u{flex-direction:row-reverse}
+  .yk-mini{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11px;
+    font-weight:700;color:#fff;background:linear-gradient(135deg,#2aa578,#1f7a5a)}
+  .yk-row.u .yk-mini{background:#9aa6b2}
+  .yk-b{max-width:76%;padding:9px 13px;border-radius:15px;font-size:14.5px;line-height:1.6;white-space:pre-wrap;
+    word-wrap:break-word;box-shadow:0 1px 1.5px rgba(18,37,52,.06)}
+  .yk-row.b .yk-b{background:#fff;border-bottom-left-radius:4px;color:#1a2530}
+  .yk-row.u .yk-b{background:#1f7a5a;color:#fff;border-bottom-right-radius:4px}
+  .yk-typing{display:flex;gap:4px;padding:12px 14px}
+  .yk-typing i{width:6px;height:6px;border-radius:50%;background:#b8c1cc;animation:ykblink 1.3s infinite both}
+  .yk-typing i:nth-child(2){animation-delay:.2s}.yk-typing i:nth-child(3){animation-delay:.4s}
+  @keyframes ykblink{0%,60%,100%{opacity:.25}30%{opacity:1}}
+  .yk-foot{flex:none;background:#fff;border-top:1px solid #dfe4ea;padding:8px 10px;display:flex;gap:8px;align-items:flex-end}
+  .yk-foot textarea{flex:1;resize:none;border:1px solid #dfe4ea;border-radius:18px;padding:9px 13px;font-family:inherit;
+    font-size:14.5px;line-height:1.4;max-height:100px;outline:none;background:#f6f8fa}
+  .yk-foot textarea:focus{border-color:#1f7a5a;background:#fff}
+  .yk-send{flex:none;width:40px;height:40px;border-radius:50%;border:none;background:#1f7a5a;color:#fff;
+    font-size:18px;cursor:pointer;display:grid;place-items:center}
+  .yk-send:disabled{background:#b8c9c1}
+  @media(max-width:420px){.yk-panel{right:0;bottom:0;width:100vw;height:100dvh;max-height:100dvh;border-radius:0}}
+</style>
+
+<button class="yk-fab" id="ykFab" aria-label="在线咨询" onclick="ykToggle(true)">💬<span class="yk-badge">在线</span></button>
+<div class="yk-panel" id="ykPanel" role="dialog" aria-label="优力科在线咨询">
+  <div class="yk-head">
+    <div class="yk-ava">优</div>
+    <div class="yk-htext"><b>小优 · 优力科顾问</b><span><i></i>在线 · 牛奶菌种定制</span></div>
+    <button class="yk-close" onclick="ykToggle(false)" aria-label="关闭">×</button>
+  </div>
+  <div class="yk-body" id="ykBody"></div>
+  <div class="yk-foot">
+    <textarea id="ykInput" rows="1" placeholder="输入您的问题…" enterkeyhint="send"></textarea>
+    <button class="yk-send" id="ykSend" onclick="ykSend()" aria-label="发送">➤</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  // 后端地址：部署到 Render 后（render.yaml 里服务名 youlike-sales）通常就是下面这个。
+  // 若 Render 分配了别的名字，把这里改成实际的 https://<你的服务>.onrender.com 即可。
+  var BACKEND = 'https://youlike-sales.onrender.com';
+
+  var KEY='youlike_web_session';
+  var SID=localStorage.getItem(KEY);
+  if(!SID){SID=(crypto.randomUUID?crypto.randomUUID():'sid_'+Date.now()+Math.random().toString(16).slice(2));localStorage.setItem(KEY,SID);}
+  var body=document.getElementById('ykBody'),input=document.getElementById('ykInput'),sendBtn=document.getElementById('ykSend');
+  var greeted=false;
+
+  window.ykToggle=function(open){
+    document.getElementById('ykPanel').classList.toggle('open',open);
+    document.getElementById('ykFab').style.display=open?'none':'grid';
+    if(open&&!greeted){greeted=true;ykBubble('b','您好，我是优力科的顾问小优。我们专注牛奶菌种研发定制 30 年。您这边主要做什么品类，或遇到什么问题，都可以跟我聊聊～');input.focus();}
+  };
+  function scroll(){body.scrollTop=body.scrollHeight;}
+  function ykBubble(role,text){
+    var row=document.createElement('div');row.className='yk-row '+(role==='u'?'u':'b');
+    var av=document.createElement('div');av.className='yk-mini';av.textContent=role==='u'?'我':'优';
+    var b=document.createElement('div');b.className='yk-b';b.textContent=text;
+    row.appendChild(av);row.appendChild(b);body.appendChild(row);scroll();return row;
+  }
+  function ykTyping(){var row=document.createElement('div');row.className='yk-row b';
+    row.innerHTML='<div class="yk-mini">优</div><div class="yk-b yk-typing"><i></i><i></i><i></i></div>';
+    body.appendChild(row);scroll();return row;}
+
+  input.addEventListener('input',function(){input.style.height='auto';input.style.height=Math.min(input.scrollHeight,100)+'px';});
+  input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ykSend();}});
+
+  var last=0,lastId=0,poll=null;
+  window.ykSend=async function(){
+    var text=input.value.trim();
+    if(!text||sendBtn.disabled)return;
+    if(Date.now()-last<700)return;last=Date.now();
+    ykBubble('u',text);input.value='';input.style.height='auto';sendBtn.disabled=true;
+    var t=ykTyping();
+    try{
+      var res=await fetch(BACKEND+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({message:text,sessionId:SID,agentType:'sales'})});
+      var data=await res.json();t.remove();
+      if(data.reply){ykBubble('b',data.reply);if(data.lastInteractionId){lastId=data.lastInteractionId;ykPoll();}}
+      else{ykBubble('b',data.error||'抱歉，服务暂时繁忙，请稍后再试。');}
+    }catch(e){t.remove();ykBubble('b','咨询服务正在上线中，请稍后再试，或发邮件至 harrysong2008@vip.sina.com～');}
+    finally{sendBtn.disabled=false;input.focus();}
+  };
+  function ykPoll(){
+    if(poll)return;
+    poll=setInterval(async function(){
+      try{var res=await fetch(BACKEND+'/api/chat/pending?sessionId='+encodeURIComponent(SID)+'&afterId='+lastId);
+        var data=await res.json();
+        if(data.messages&&data.messages.length){data.messages.forEach(function(m){ykBubble('b',m.message);lastId=Math.max(lastId,m.id);});}
+      }catch(e){}
+    },5000);
+    setTimeout(function(){clearInterval(poll);poll=null;},10*60*1000);
+  }
+})();
+</script>
+<!-- ═══ /优力科 销售 AI 聊天窗口 ═══ -->
+
 </body>
 </html>
